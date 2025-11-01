@@ -1,35 +1,34 @@
-⭐ Bonus Feature: Favorites / Watchlist System
+# Anime Search App
 
-A complete favorites system has been added to make it easy to keep track of the anime you love.
+A React-based anime search application using the Jikan API (MyAnimeList). Search for anime, view details, and save your favorites.
 
-Features
+## Features
 
-Add or Remove Favorites: Click the heart icon on any anime card or detail page to add or remove it from your favorites list.
+- **Search** - Find anime by title with real-time search
+- **Details** - View comprehensive info including synopsis, ratings, and genres
+- **Responsive** - Works on desktop, tablet, and mobile
 
-Persistent Storage: Your favorites are saved using localStorage, so they’ll still be there the next time you visit.
+### ⭐ Bonus Implementation
 
-Visual Feedback:
+- **Favorites System** - Save anime to your personal watchlist with Redux state management and localStorage persistence
 
-A filled red heart icon shows when an anime is marked as a favorite.
+## Tech Stack
 
-Smooth animations and hover effects make toggling favorites feel responsive and polished.
+- React 18 + TypeScript
+- Redux Toolkit (state management)
+- React Router (navigation)
+- TailwindCSS + shadcn/ui (styling)
+- Vite (build tool)
+- Jikan API v4
 
-Favorites Page:
 
-Accessible from the “My Favorites” link in the main navigation.
+## Project Structure
 
-Displays all your favorite anime in a clean, responsive grid layout.
-
-Shows a total favorites count.
-
-Includes an empty state message with a call-to-action if no favorites are saved.
-
-Redux Integration:
-
-Favorites are managed globally using Redux.
-
-Includes type-safe addFavorite and removeFavorite actions written in TypeScript.
-
-Instant Updates:
-
-Changes to favorites are reflected in real time across all pages and components.
+```
+src/
+├── components/     # Reusable UI components
+├── pages/          # Page components (Search, Detail, Favorites)
+├── features/       # Redux slices and types
+├── hooks/          # Custom React hooks
+└── lib/            # Utilities
+```
