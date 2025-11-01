@@ -113,66 +113,39 @@ export default function SearchPage() {
         className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black via-black/90 to-transparent backdrop-blur-sm"
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Title and Favorites Row */}
           <div className="flex items-center justify-between py-4">
-            {/* Logo & Navigation */}
-            <div className="flex items-center gap-8">
-              <motion.h1 
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="text-2xl md:text-3xl font-bold text-white tracking-tight"
+            <motion.h1 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-2xl md:text-3xl font-bold text-white tracking-tight"
+            >
+              AnimeSearch
+            </motion.h1>
+            
+            <Link to="/favorites">
+              <Button 
+                variant="ghost" 
+                className="flex items-center gap-2 text-white hover:bg-white/10 hover:text-white"
               >
-                AnimeSearch
-              </motion.h1>
-              <Link to="/favorites">
-                <Button 
-                  variant="ghost" 
-                  className="hidden sm:flex items-center gap-2 text-white hover:bg-white/10 hover:text-white"
+                <motion.div
+                  animate={{ 
+                    scale: results.length > 0 ? [1, 1.2, 1] : 1 
+                  }}
+                  transition={{ 
+                    duration: 0.3,
+                    repeat: results.length > 0 ? 0 : 0 
+                  }}
                 >
-                  <motion.div
-                    animate={{ 
-                      scale: results.length > 0 ? [1, 1.2, 1] : 1 
-                    }}
-                    transition={{ 
-                      duration: 0.3,
-                      repeat: results.length > 0 ? 0 : 0 
-                    }}
-                  >
-                    <Heart className="w-4 h-4" />
-                  </motion.div>
-                  <span className="hidden md:inline">My Favorites</span>
-                </Button>
-              </Link>
-            </div>
-
-            {/* Search Bar */}
-            <div className="flex-1 max-w-md mx-4 hidden lg:block">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none z-10" />
-                <Input
-                  value={query}
-                  onChange={(e) => dispatch(setQuery(e.target.value))}
-                  placeholder="Search"
-                  className="pl-10 pr-10 h-10 text-sm bg-white/10 border-white/10 text-white placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white/20 focus-visible:bg-white/15 transition-all"
-                />
-                <AnimatePresence>
-                  {query && (
-                    <motion.button
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.8 }}
-                      onClick={handleClearSearch}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center text-white/40 hover:text-white transition-colors z-10 p-0 m-0"
-                    >
-                      <X className="w-4 h-4" />
-                    </motion.button>
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
+                  <Heart className="w-4 h-4" />
+                </motion.div>
+                <span>My Favorites</span>
+              </Button>
+            </Link>
           </div>
 
-          {/* Mobile Search Bar */}
-          <div className="lg:hidden pb-4">
+          {/* Search Bar */}
+          <div className="pb-4">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none z-10" />
               <Input
